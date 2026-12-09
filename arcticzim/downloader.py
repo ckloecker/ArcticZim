@@ -402,9 +402,9 @@ def get_urls_from_post(post, include_reddit_videos=True, include_external_videos
         media_metadata = json.loads(post.media_metadata)
         if media_metadata:
             for img_data in media_metadata.values():
-                if ("s" in img_data) and ("u" in img_data["s"]):
+                if ("s" in img_data) and img_data["s"].get("u"):
                     urls.append(img_data["s"]["u"])
-                elif ("p" in img_data) and (len(img_data["p"]) > 0) and ("u" in img_data["p"][-1]):
+                elif ("p" in img_data) and img_data["p"] and img_data["p"][-1].get("u"):
                     urls.append(img_data["p"][-1]["u"])
     if include_comments:
         for comment in post.comments:
